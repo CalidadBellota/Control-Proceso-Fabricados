@@ -9452,8 +9452,8 @@ function prueba_pintar(){
            <span class="ic">${iconoProceso(x)}</span>
            <span class="nom">${esc(x)}</span></button></div>`).join("");
     ajustarColumnas(g);
-    pie.innerHTML = `<button type="button" class="pw-btn rojo" id="pwSig"
-      ${P.proceso?"":"disabled"}>Siguiente</button>`;
+    /* Elegir el proceso ya es la respuesta: avanza solo, sin «Siguiente». */
+    pie.innerHTML = "";
   }
 
   else if(paso === "cantidad"){
@@ -9640,7 +9640,7 @@ function prueba_atras(){
     }
     if(b.dataset.pproc){
       P.proceso = b.dataset.pproc;
-      prueba_pintar();         /* se marca y se habilita Siguiente */
+      prueba_avanzar();        /* responder el proceso lleva a la cantidad */
       return;
     }
     if(b.dataset.pnum != null){
