@@ -619,6 +619,108 @@
   #tdContenido .pl-t td:nth-child(3){width:110px;text-align:right;font-size:.76rem;color:var(--text-dim);}
   #tdContenido .pl-t td.mal{color:var(--red);font-weight:700;}
 
+  /* ================= PRUEBA · asistente por preguntas =================
+     Medidas pensadas para la Galaxy Tab en horizontal (~1280 px de ancho CSS)
+     y para un dedo con guante: nada que haya que tocar baja de 56 px de alto,
+     y la pregunta se lee de pie, a medio metro de la pantalla. */
+  .pruta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;}
+  .pruta .mig{background:#f1f3f5;border-radius:999px;padding:5px 14px;font-size:.82rem;
+    font-weight:700;color:var(--text);}
+  .pruta .mig-btn{border:1px solid var(--border);background:#fff;border-radius:999px;
+    padding:5px 14px;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+    color:var(--text-dim);min-height:38px;}
+  .pw{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:22px 26px 26px;min-height:62vh;display:flex;flex-direction:column;}
+  .pw-cab{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+  .pw-atras,.pw-salir{border:1px solid var(--border);background:#fff;border-radius:10px;
+    font-family:inherit;font-weight:800;cursor:pointer;color:var(--text-dim);
+    min-height:48px;padding:0 18px;font-size:1rem;}
+  .pw-atras{font-size:1.3rem;padding:0 20px;}
+  .pw-atras:disabled{opacity:.35;}
+  .pw-salir{font-size:.85rem;}
+  .pw-barra{flex:1 1 auto;height:8px;border-radius:999px;background:#eef0f3;overflow:hidden;}
+  .pw-barra i{display:block;height:100%;background:var(--red);border-radius:999px;
+    transition:width .18s;}
+  .pw-pregunta{font-size:1.85rem;font-weight:800;line-height:1.2;letter-spacing:-.01em;}
+  @media(max-width:760px){.pw-pregunta{font-size:1.45rem;}}
+  .pw-contexto{margin-top:8px;font-size:.95rem;color:var(--text-dim);
+    display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .pw-contexto .mig{background:#f1f3f5;border-radius:999px;padding:4px 13px;
+    font-size:.82rem;font-weight:700;color:var(--text);}
+  .pw-cuerpo{flex:1 1 auto;margin-top:22px;}
+  .pw-pie{display:flex;gap:12px;justify-content:flex-end;margin-top:22px;
+    border-top:1px solid var(--border);padding-top:18px;flex-wrap:wrap;}
+  .pw-btn{border:1px solid var(--border);background:#fff;border-radius:11px;
+    font-family:inherit;font-size:1rem;font-weight:800;cursor:pointer;color:var(--text);
+    min-height:58px;padding:0 28px;}
+  .pw-btn.rojo{background:var(--red);border-color:var(--red);color:#fff;}
+  .pw-btn.rojo:disabled{opacity:.45;}
+  .pw-btn.grande{flex:1 1 220px;font-size:1.05rem;}
+
+  /* Las tarjetas son las mismas de Registro; aquí solo se agrandan. */
+  #pwCuerpo .proc-card .pick{min-height:112px;}
+  #pwCuerpo .proc-card .nom{font-size:.95rem;}
+
+  /* Cantidad: teclado en pantalla, porque el de Android tapa media tableta
+     y obliga a cerrarlo para ver lo que se escribió. */
+  .pcant{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;}
+  .pcant-vis{flex:1 1 260px;border:2px solid var(--border);border-radius:14px;
+    padding:18px 22px;text-align:center;background:#fafbfc;}
+  .pcant-vis b{display:block;font-size:4rem;font-weight:800;line-height:1;}
+  .pcant-vis span{font-size:.85rem;color:var(--text-dim);}
+  .ptecl{flex:0 0 300px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .ptecl button{min-height:64px;border:1px solid var(--border);background:#fff;
+    border-radius:12px;font-family:inherit;font-size:1.35rem;font-weight:800;cursor:pointer;}
+  .ptecl button:active{background:#eef0f3;}
+  .ptecl button.borra{font-size:1.1rem;color:var(--red);}
+
+  /* Sí / No de la última pregunta */
+  .psino{display:flex;gap:16px;flex-wrap:wrap;}
+  .psino button{flex:1 1 240px;min-height:120px;border-radius:14px;cursor:pointer;
+    border:2px solid var(--border);background:#fff;font-family:inherit;
+    font-size:1.15rem;font-weight:800;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:7px;}
+  .psino button span{font-size:.82rem;font-weight:600;color:var(--text-dim);}
+  .psino button.si{border-color:var(--red);color:var(--red);}
+  .psino button.no{border-color:#1f9d55;color:#1f9d55;}
+
+  /* Resumen de lo que lleva anotado en esta sesión de prueba */
+  .plote{margin-top:20px;border-top:1px solid var(--border);padding-top:14px;}
+  .plote h4{margin:0 0 9px;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--text-dim);}
+  .plote-fila{display:flex;gap:10px;align-items:center;font-size:.85rem;padding:7px 0;
+    border-bottom:1px solid #f1f3f5;}
+  .plote-fila b{margin-left:auto;}
+  .plote-fila .x{border:none;background:none;color:var(--red);cursor:pointer;
+    font-size:1rem;padding:0 4px;}
+
+  /* Ventana de referencias */
+  .pmodal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;
+    align-items:center;justify-content:center;z-index:70;padding:20px;}
+  .pmodal.show{display:flex;}
+  .pmodal-caja{background:#fff;border-radius:16px;width:100%;max-width:620px;
+    max-height:88vh;display:flex;flex-direction:column;padding:20px;}
+  .pmodal-cab{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+  .pmodal-cab b{display:block;font-size:1.25rem;}
+  .pmodal-cab span{font-size:.82rem;color:var(--text-dim);}
+  .pmodal-x{margin-left:auto;border:none;background:#f1f3f5;border-radius:10px;
+    min-width:44px;min-height:44px;font-size:1rem;cursor:pointer;color:var(--text-dim);}
+  .prepetir{margin-bottom:4px;}
+  .prepetir button{display:block;width:100%;text-align:left;border:2px solid var(--red);
+    background:#fff;border-radius:12px;padding:14px 18px;font-family:inherit;cursor:pointer;
+    min-height:70px;}
+  .prepetir button b{display:block;font-size:1rem;color:var(--red);}
+  .prepetir button span{font-size:.86rem;color:var(--text);}
+  .pref-o{text-align:center;font-size:.76rem;color:var(--text-dim);margin:12px 0 4px;}
+  #pRefBuscar{height:52px;font-size:1rem;}
+  .pref-lista{margin-top:12px;overflow-y:auto;flex:1 1 auto;}
+  .pref-lista button{display:block;width:100%;text-align:left;border:1px solid var(--border);
+    background:#fff;border-radius:11px;padding:13px 16px;margin-bottom:8px;
+    font-family:inherit;cursor:pointer;min-height:58px;}
+  .pref-lista button b{display:block;font-size:.95rem;}
+  .pref-lista button span{font-size:.78rem;color:var(--text-dim);}
+  .pref-vacio{padding:22px;text-align:center;color:var(--text-dim);font-size:.88rem;}
+
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;}
   @media(max-width:900px){.kpis{grid-template-columns:1fr 1fr;}}
   /* Cabecera de página y barra de filtros, igual que en Control de Proceso. */
@@ -1658,6 +1760,7 @@
     <div class="header-right">
       <nav class="tabs">
         <button id="tabRegistro" class="active">Registro</button>
+        <button id="tabPrueba">Prueba</button>
         <button id="tabAuditoria">Auditoría</button>
         <button id="tabControl">Control</button>
         <button id="tabDashboard">Dashboard</button>
@@ -1789,6 +1892,74 @@
   <span class="footer-link" id="openUsr">Administrar usuarios</span>
 </section>
 
+
+<!-- ============ PRUEBA · captura por preguntas ============
+     Misma información que Registro y las mismas filas en la hoja; cambia la
+     forma de pedirla. En vez de una pantalla con todo a la vista, una
+     pregunta por pantalla y letra grande, para tableta y dedo con guante.
+     El orden también cambia: primero el DEFECTO, que es lo que la persona
+     tiene en la mano, y el proceso se pregunta después.
+     ======================================================================= -->
+<section id="viewPrueba" style="display:none;">
+  <div class="panel cab-reg">
+    <div class="cab-txt">
+      <h1>Prueba de captura</h1>
+      <p>Una pregunta a la vez. Guarda igual que Registro.</p>
+    </div>
+    <div class="pruta" id="pRuta"></div>
+  </div>
+
+  <div class="panel paso" id="pPasoJornada">
+    <div class="paso-cab"><span class="num">J</span>
+      <div><b>Jornada que estás cargando</b>
+        <span id="pjSub">El día y el turno a los que pertenece este desperdicio.</span></div>
+    </div>
+    <div class="jor">
+      <div><label for="pjFecha">Día</label><input type="date" id="pjFecha"></div>
+      <div><label for="pjTurno">Turno</label>
+        <select id="pjTurno">
+          <option value="1">Turno 1</option><option value="2">Turno 2</option>
+          <option value="3">Turno 3</option>
+        </select></div>
+      <button type="button" id="pjHoy" class="j-hoy">Hoy, turno actual</button>
+    </div>
+  </div>
+
+  <div class="panel paso" id="pPasoLinea">
+    <div class="paso-cab"><span class="num">1</span>
+      <div><b>Línea de producto</b><span>Selecciona la línea.</span></div>
+    </div>
+    <div class="familias" id="pFamilias"></div>
+  </div>
+
+  <!-- A partir de aquí manda el asistente: una pregunta por pantalla. -->
+  <div id="pAsistente" style="display:none;">
+    <div class="pw">
+      <div class="pw-cab">
+        <button type="button" class="pw-atras" id="pwAtras">&#8592;</button>
+        <div class="pw-barra"><i id="pwProgreso"></i></div>
+        <button type="button" class="pw-salir" id="pwSalir">Salir</button>
+      </div>
+      <div class="pw-pregunta" id="pwPregunta"></div>
+      <div class="pw-contexto" id="pwContexto"></div>
+      <div class="pw-cuerpo" id="pwCuerpo"></div>
+      <div class="pw-pie" id="pwPie"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Ventana de referencias: es una lista larga, así que va con buscador. -->
+<div class="pmodal" id="pModalRef">
+  <div class="pmodal-caja">
+    <div class="pmodal-cab">
+      <div><b>¿De qué referencia?</b><span id="pRefSub"></span></div>
+      <button type="button" class="pmodal-x" data-pcerrar="pModalRef">&#10005;</button>
+    </div>
+    <div class="prepetir" id="pRepetir" style="display:none;"></div>
+    <input type="text" id="pRefBuscar" placeholder="Escribe parte del código o del nombre…">
+    <div class="pref-lista" id="pRefLista"></div>
+  </div>
+</div>
 
 <!-- ============ CONTROL ============ -->
 <section id="viewControl" style="display:none;">
@@ -2451,7 +2622,7 @@ const SIN_FOTO = {};
    Aquí siempre se empieza arriba. */
 if("scrollRestoration" in history) history.scrollRestoration = "manual";
 
-const APP_VERSION = "2026-11-23-tendencia";
+const APP_VERSION = "2026-11-30-prueba";
 
 /* Versión MÍNIMA del Apps Script que este index necesita para funcionar.
    No es lo mismo que la de arriba y no tienen por qué coincidir: el index
@@ -2962,6 +3133,7 @@ function seleccionarTipo(t){
    ====================================================================== */
 const VISTAS = {
   registro:  {tab:"tabRegistro",  view:"viewRegistro"},
+  prueba:    {tab:"tabPrueba",    view:"viewPrueba"},
   auditoria: {tab:"tabAuditoria", view:"viewRegistro"},
   control:   {tab:"tabControl",   view:"viewControl"},
   dashboard: {tab:"tabDashboard", view:"viewDashboard"},
@@ -2969,8 +3141,8 @@ const VISTAS = {
   cierre:    {tab:"tabCierre",    view:"viewCierre"},
   maquina:   {tab:"tabControl",   view:"viewMaquina"}
 };
-const TABS_TODAS = ["tabRegistro","tabAuditoria","tabControl","tabDashboard","tabTendencia","tabCierre","tabAdmin"];
-const VISTAS_TODAS = ["viewRegistro","viewControl","viewDashboard","viewTendencia","viewCierre","viewMaquina"];
+const TABS_TODAS = ["tabRegistro","tabPrueba","tabAuditoria","tabControl","tabDashboard","tabTendencia","tabCierre","tabAdmin"];
+const VISTAS_TODAS = ["viewRegistro","viewPrueba","viewControl","viewDashboard","viewTendencia","viewCierre","viewMaquina"];
 let VISTA_ACTUAL = "registro";
 function irAVista(id){
   const v = VISTAS[id];
@@ -9130,6 +9302,373 @@ document.getElementById("tabTendencia").addEventListener("click", ()=>{
   refrescarDefectos();
   renderTendencia();
 });
+
+
+/* ======================================================================
+   PRUEBA · captura por preguntas
+
+   Mismos datos y mismas filas que Registro —se guardan con anotar(), igual
+   que la pantalla de siempre—; lo único distinto es cómo se piden.
+
+   El orden está invertido a propósito. En Registro se empieza por el proceso
+   y se acaba en el defecto; aquí se empieza por el DEFECTO, que es lo que la
+   persona tiene en la mano cuando está parada frente al canasto. El proceso
+   se pregunta después, cuando ya sabe de qué defecto habla.
+
+   Una pregunta por pantalla: en tableta, una pantalla con ocho campos a la
+   vez obliga a buscar dónde tocar; una pregunta sola no.
+   ====================================================================== */
+const PASOS_P = ["defecto","proceso","cantidad","otro"];
+const P = {familia:"", defecto:null, referencia:"", proceso:"", cantidad:0,
+           paso:0, lote:[], ultimaRef:""};
+
+function prueba_reset(todo){
+  P.defecto = null; P.referencia = ""; P.proceso = ""; P.cantidad = 0; P.paso = 0;
+  if(todo){ P.familia = ""; P.lote = []; P.ultimaRef = ""; }
+}
+
+/* La jornada es la misma de Registro: comparten JORNADA, así que cargar por
+   la pantalla nueva no cambia a qué turno van las filas. */
+function prueba_sincronizarJornada(){
+  const f = document.getElementById("pjFecha"), t = document.getElementById("pjTurno");
+  if(f) f.value = jornadaFecha();
+  if(t) t.value = jornadaTurno();
+}
+
+function prueba_entrar(){
+  prueba_sincronizarJornada();
+  prueba_pintarLineas();
+  prueba_vista();
+  if(P.familia) prueba_pintar();
+}
+
+/* Con el asistente en marcha, la jornada y la línea desaparecen de la
+   pantalla: ya están contestadas y salen en la ruta de arriba. En la tableta
+   esas dos tarjetas empujaban la pregunta fuera de la vista y obligaban a
+   desplazar en cada paso. */
+function prueba_vista(){
+  const dentro = !!P.familia;
+  document.getElementById("pPasoJornada").style.display = dentro ? "none" : "";
+  document.getElementById("pPasoLinea").style.display   = dentro ? "none" : "";
+  document.getElementById("pAsistente").style.display   = dentro ? "" : "none";
+  prueba_pintarRuta();
+}
+
+function prueba_pintarRuta(){
+  const caja = document.getElementById("pRuta");
+  if(!caja) return;
+  const hechos = P.lote.length;
+  caja.innerHTML = `<span class="mig">${esc(jornadaFecha())} · T${esc(jornadaTurno())}</span>`
+    + (P.familia ? `<span class="mig">${esc(P.familia)}</span>` : "")
+    + (hechos ? `<span class="mig">${hechos} defecto(s) anotado(s)</span>` : "")
+    + (P.familia ? `<button type="button" class="mig-btn" id="pCambiar">Cambiar jornada o línea</button>` : "");
+  const cb = document.getElementById("pCambiar");
+  if(cb) cb.addEventListener("click", ()=>{
+    prueba_reset(true);
+    prueba_sincronizarJornada(); prueba_pintarLineas(); prueba_vista();
+  });
+}
+
+function prueba_pintarLineas(){
+  const box = document.getElementById("pFamilias");
+  if(!box) return;
+  box.innerHTML = Object.keys(ESTRUCTURA).map(f=>
+    `<div class="proc-card ${P.familia===f?"active":""}">
+       <button type="button" class="pick" data-pfam="${esc(f)}">
+         <span class="ic">${icLinea ? icLinea(f) : ""}</span>
+         <span class="nom">${esc(f)}</span></button></div>`).join("");
+  ajustarColumnas(box);
+}
+
+/* ---------- el asistente ---------- */
+function prueba_pintar(){
+  const paso = PASOS_P[P.paso];
+  const preg = document.getElementById("pwPregunta");
+  const ctx  = document.getElementById("pwContexto");
+  const cue  = document.getElementById("pwCuerpo");
+  const pie  = document.getElementById("pwPie");
+  document.getElementById("pwProgreso").style.width =
+    Math.round((P.paso+1)/PASOS_P.length*100) + "%";
+  document.getElementById("pwAtras").disabled = (P.paso === 0);
+
+  /* Las migas recuerdan lo ya contestado sin tener que volver atrás. */
+  ctx.innerHTML = [
+    P.familia ? `<span class="mig">${esc(P.familia)}</span>` : "",
+    P.defecto ? `<span class="mig">${esc(P.defecto.name)}</span>` : "",
+    P.referencia ? `<span class="mig">${esc(prueba_refCorta(P.referencia))}</span>` : "",
+    P.proceso ? `<span class="mig">${esc(P.proceso)}</span>` : ""
+  ].filter(Boolean).join("");
+
+  if(paso === "defecto"){
+    preg.textContent = "¿Qué defecto encontraste?";
+    const cat = DEFECTOS[String(P.familia).toLowerCase()] || [];
+    cue.innerHTML = `<div class="procesos" id="pGridDef"></div>` + prueba_lote();
+    const g = document.getElementById("pGridDef");
+    g.innerHTML = cat.map(d=>
+      `<div class="proc-card"><button type="button" class="pick" data-pdef="${esc(d.code)}">
+         <span class="ic">${IC_DEFECTO_P}</span>
+         <span class="nom">${esc(d.name)}</span></button></div>`).join("");
+    ajustarColumnas(g);
+    pie.innerHTML = "";
+  }
+
+  else if(paso === "proceso"){
+    preg.textContent = "¿En qué proceso lo detectaste?";
+    const procs = Object.keys(ESTRUCTURA[P.familia] || {});
+    /* Sin pistas sobre el origen típico: quien está en planta sabe dónde lo
+       vio, y sugerirlo arrastra la respuesta hacia donde «debería» estar, que
+       es justo lo que arruinaría el análisis de defectos que se cuelan. */
+    cue.innerHTML = `<div class="procesos" id="pGridProc"></div>`;
+    const g = document.getElementById("pGridProc");
+    g.innerHTML = procs.map(x=>
+      `<div class="proc-card ${P.proceso===x?"active":""}">
+         <button type="button" class="pick" data-pproc="${esc(x)}">
+           <span class="ic">${iconoProceso(x)}</span>
+           <span class="nom">${esc(x)}</span></button></div>`).join("");
+    ajustarColumnas(g);
+    pie.innerHTML = `<button type="button" class="pw-btn rojo" id="pwSig"
+      ${P.proceso?"":"disabled"}>Siguiente</button>`;
+  }
+
+  else if(paso === "cantidad"){
+    preg.textContent = "¿Qué cantidad encontraste?";
+    cue.innerHTML = `<div class="pcant">
+      <div class="pcant-vis"><b id="pCantVal">${P.cantidad||0}</b><span>piezas</span></div>
+      <div class="ptecl" id="pTeclado">
+        ${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-pnum="${n}">${n}</button>`).join("")}
+        <button type="button" class="borra" data-pnum="C">Borrar</button>
+        <button type="button" data-pnum="0">0</button>
+        <button type="button" class="borra" data-pnum="&#9003;">&#9003;</button>
+      </div></div>`;
+    pie.innerHTML = `<button type="button" class="pw-btn rojo" id="pwSig"
+      ${P.cantidad>0?"":"disabled"}>Guardar este defecto</button>`;
+  }
+
+  else {
+    preg.textContent = "¿Deseas agregar más defectos?";
+    cue.innerHTML = `<div class="psino">
+        <button type="button" class="si" id="pwMas">Sí, otro defecto
+          <span>vuelve a la lista de defectos</span></button>
+        <button type="button" class="no" id="pwFin">No, terminé
+          <span>cierra esta carga</span></button>
+      </div>` + prueba_lote();
+    pie.innerHTML = "";
+  }
+  prueba_pintarRuta();
+}
+
+/* Lo anotado en esta sesión, para que se vea que sí quedó guardado. */
+function prueba_lote(){
+  if(!P.lote.length) return "";
+  return `<div class="plote"><h4>Anotado en esta carga</h4>` + P.lote.map((x,i)=>
+    `<div class="plote-fila">${esc(x.defectoLabel)} ·
+       <span style="color:var(--text-dim);">${esc(x.proceso)} ·
+       ${esc(prueba_refCorta(x.referencia))}</span>
+       <b>${Number(x.cantidad).toLocaleString("es-CO")} pz</b>
+       <button type="button" class="x" data-pdeshacer="${i}" title="Quitar">&#10005;</button>
+     </div>`).join("") + `</div>`;
+}
+function prueba_refCorta(r){
+  const o = referenciasDe(P.familia).find(x=> String(x.n) === String(r));
+  return o ? (o.d || o.n) : String(r||"");
+}
+
+/* ---------- referencias, en ventana ---------- */
+function prueba_abrirRef(){
+  const sub = document.getElementById("pRefSub");
+  sub.textContent = P.defecto ? `Defecto: ${P.defecto.name}` : "";
+  document.getElementById("pRefBuscar").value = "";
+  prueba_pintarRef("");
+  /* Casi siempre el canasto es de la misma referencia, así que la anterior va
+     arriba y con su nombre: un toque si repite, buscar si no. Preguntar
+     «¿es la misma?» en una pantalla aparte cuesta el mismo toque, añade una
+     transición y obliga a acordarse de cuál era. */
+  const caja = document.getElementById("pRepetir");
+  if(P.ultimaRef){
+    caja.style.display = "";
+    caja.innerHTML = `<button type="button" data-pref="${esc(P.ultimaRef)}">
+        <b>Misma de antes</b><span>${esc(prueba_refCorta(P.ultimaRef))}</span></button>
+      <div class="pref-o">o busca otra</div>`;
+  } else caja.style.display = "none";
+  document.getElementById("pModalRef").classList.add("show");
+  setTimeout(()=>document.getElementById("pRefBuscar").focus(), 60);
+}
+function prueba_pintarRef(q){
+  const caja = document.getElementById("pRefLista");
+  const t = String(q||"").trim().toLowerCase();
+  const lista = referenciasDe(P.familia).filter(r=>
+    !t || String(r.n).toLowerCase().includes(t) || String(r.d||"").toLowerCase().includes(t));
+  caja.innerHTML = lista.length
+    ? lista.map(r=>`<button type="button" data-pref="${esc(r.n)}">
+         <b>${esc(r.d || r.n)}</b><span>${esc(r.n)}</span></button>`).join("")
+    : `<div class="pref-vacio">Ninguna referencia coincide con «${esc(q)}».</div>`;
+}
+
+/* ---------- guardar ----------
+   Se construye la fila con los mismos campos que filasDe() y se entrega a
+   anotar(), que es quien guarda y sincroniza. Así la pantalla nueva no abre
+   un segundo camino hacia la hoja: si cambia el formato, cambia en un sitio. */
+function prueba_guardar(){
+  const now = new Date();
+  const fila = {
+    id: nuevoId(),
+    fecha: jornadaFecha(), capturadoEl: hoyISO(),
+    hora: `${pad(now.getHours())}:${pad(now.getMinutes())}`,
+    familia: P.familia, proceso: P.proceso,
+    puesto: "",                 /* recolección: nunca se inventa la máquina */
+    tipo: "recoleccion",
+    referencia: P.referencia,
+    pasada: "1",
+    usuario: firmaDeLaFila(false),
+    turno: jornadaTurno(), turnoKey: jornadaLlave(),
+    pendienteSync: !!S.syncUrl,
+    defectoCodigo: P.defecto.code,
+    defectoLabel: P.defecto.name,
+    origenDefecto: origenDefecto(P.defecto, P.familia),
+    defectoAjeno: esAjeno(P.defecto, P.proceso, P.familia) ? "Sí" : "No",
+    cantidad: P.cantidad,
+    observacion: ""
+  };
+  anotar([fila]);
+  P.lote.push(fila);
+  limpiarCacheResumen();
+}
+
+const IC_DEFECTO_P = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10.3 3.9 2.6 17.2a1.9 1.9 0 0 0 1.7 2.9h15.4a1.9 1.9 0 0 0 1.7-2.9L13.7 3.9a1.9 1.9 0 0 0-3.4 0z"/>
+  <path d="M12 9.2v4.4M12 17.1v.01"/></svg>`;
+
+/* ---------- navegación ---------- */
+function prueba_avanzar(){
+  if(P.paso < PASOS_P.length-1){ P.paso++; prueba_pintar(); }
+}
+function prueba_atras(){
+  if(P.paso === 0) return;
+  P.paso--;
+  /* Volver atrás borra lo contestado después: si no, se corrige el proceso y
+     la cantidad se queda pegada de la respuesta anterior. */
+  if(P.paso === 0){ P.defecto = null; P.referencia = ""; P.proceso = ""; P.cantidad = 0; }
+  if(P.paso === 1){ P.proceso = ""; P.cantidad = 0; }
+  prueba_pintar();
+}
+
+(function montarPrueba(){
+  const tab = document.getElementById("tabPrueba");
+  if(!tab) return;
+  tab.addEventListener("click", ()=>{ irAVista("prueba"); prueba_entrar(); });
+
+  /* Jornada: escribe en el MISMO JORNADA que usa Registro. */
+  const pf = document.getElementById("pjFecha"), pt = document.getElementById("pjTurno");
+  [pf, pt].forEach(el=> el && el.addEventListener("change", ()=>{
+    JORNADA.fecha = pf.value || fechaTurnoActual();
+    JORNADA.turno = pt.value || turnoActual();
+    /* JORNADA es la misma variable que usa Registro, así que se le avisa para
+       que su pantalla no se quede mostrando el turno anterior. */
+    if(typeof refrescarJornada === "function") refrescarJornada();
+    prueba_pintarRuta();
+  }));
+  const ph = document.getElementById("pjHoy");
+  if(ph) ph.addEventListener("click", ()=>{
+    JORNADA.fecha = fechaTurnoActual(); JORNADA.turno = turnoActual();
+    if(typeof refrescarJornada === "function") refrescarJornada();
+    prueba_sincronizarJornada(); prueba_pintarRuta();
+  });
+
+  document.getElementById("pwAtras").addEventListener("click", prueba_atras);
+  document.getElementById("pwSalir").addEventListener("click", ()=>{
+    prueba_reset(true);
+    prueba_pintarLineas(); prueba_vista();
+  });
+
+  document.getElementById("pRefBuscar").addEventListener("input", e=>
+    prueba_pintarRef(e.target.value));
+
+  /* Un solo oyente para todo lo que se redibuja. */
+  document.addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b) return;
+
+    if(b.dataset.pcerrar){
+      document.getElementById(b.dataset.pcerrar).classList.remove("show");
+      return;
+    }
+    if(b.dataset.pfam){
+      if(P.familia !== b.dataset.pfam) P.ultimaRef = "";
+      P.familia = b.dataset.pfam;
+      prueba_reset(false);
+      prueba_pintarLineas();
+      prueba_vista();
+      prueba_pintar();
+      return;
+    }
+    if(b.dataset.pdef){
+      const cat = DEFECTOS[String(P.familia).toLowerCase()] || [];
+      P.defecto = cat.find(d=> d.code === b.dataset.pdef) || null;
+      /* La referencia se pregunta aquí mismo, en ventana: es una lista larga
+         y merece buscador, no una tarjeta por cada una. */
+      if(P.defecto) prueba_abrirRef();
+      return;
+    }
+    if(b.dataset.pref){
+      P.referencia = b.dataset.pref;
+      P.ultimaRef = b.dataset.pref;
+      document.getElementById("pModalRef").classList.remove("show");
+      P.paso = 1;              /* responder la referencia lleva al proceso */
+      prueba_pintar();
+      return;
+    }
+    if(b.dataset.pproc){
+      P.proceso = b.dataset.pproc;
+      prueba_pintar();         /* se marca y se habilita Siguiente */
+      return;
+    }
+    if(b.dataset.pnum != null){
+      const v = b.dataset.pnum;
+      if(v === "C") P.cantidad = 0;
+      else if(v === "⌫") P.cantidad = Math.floor(P.cantidad/10);
+      else if(String(P.cantidad).length < 6) P.cantidad = P.cantidad*10 + Number(v);
+      const vis = document.getElementById("pCantVal");
+      if(vis) vis.textContent = P.cantidad;
+      const sig = document.getElementById("pwSig");
+      if(sig) sig.disabled = !(P.cantidad > 0);
+      return;
+    }
+    if(b.id === "pwSig"){
+      if(PASOS_P[P.paso] === "cantidad"){
+        if(!(P.cantidad > 0)) return;
+        prueba_guardar();
+      }
+      prueba_avanzar();
+      return;
+    }
+    if(b.id === "pwMas"){
+      /* Otro defecto de la misma jornada y la misma línea: se conserva lo
+         que no cambia y se vuelve a la primera pregunta. */
+      P.defecto = null; P.referencia = ""; P.proceso = ""; P.cantidad = 0;
+      P.paso = 0; prueba_pintar();
+      return;
+    }
+    if(b.id === "pwFin"){
+      toast(`Prueba cerrada: ${P.lote.length} defecto(s) guardado(s).`);
+      prueba_reset(true);
+      prueba_pintarLineas(); prueba_vista();
+      return;
+    }
+    if(b.dataset.pdeshacer != null){
+      /* Deshacer lo recién anotado: borra de verdad, con la misma lápida que
+         usa el resto de la app, para que no reaparezca al sincronizar. */
+      const i = Number(b.dataset.pdeshacer);
+      const fila = P.lote[i];
+      if(!fila) return;
+      /* Se usa el borrado de siempre: pide confirmación y deja la lápida que
+         impide que la fila reaparezca en la próxima sincronización. */
+      borrarRegistroSuelto(fila.id, S.sesion || null).then(()=>{
+        if(!registroPorId(fila.id)){ P.lote.splice(i,1); prueba_pintar(); }
+      });
+      return;
+    }
+  });
+})();
 
 document.getElementById("tabDashboard").addEventListener("click",()=>{
   irAVista("dashboard");
